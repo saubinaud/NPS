@@ -1,0 +1,131 @@
+[
+  {
+    "id": "mmfkx0wvoy8o3",
+    "score": 9,
+    "feedback": "",
+    "aspects": [
+      "calidad",
+      "atencion"
+    ],
+    "category": "promoter",
+    "submittedAt": "2026-03-07T00:22:26.959Z",
+    "createdAt": "2026-03-07T00:22:27.295Z"
+  },
+  {
+    "id": "mmfl2jktd1yun",
+    "score": 3,
+    "feedback": "",
+    "aspects": [
+      "atencion"
+    ],
+    "category": "detractor",
+    "submittedAt": "2026-03-07T00:26:44.753Z",
+    "createdAt": "2026-03-07T00:26:44.765Z"
+  },
+  {
+    "id": "mmflh74xoinzo",
+    "score": 2,
+    "feedback": "",
+    "aspects": [
+      "atencion"
+    ],
+    "category": "detractor",
+    "submittedAt": "2026-03-07T00:38:08.453Z",
+    "createdAt": "2026-03-07T00:38:08.481Z"
+  },
+  {
+    "id": "mmflhd3nsuqhe",
+    "score": 8,
+    "feedback": "",
+    "aspects": [
+      "precio"
+    ],
+    "category": "passive",
+    "submittedAt": "2026-03-07T00:38:16.202Z",
+    "createdAt": "2026-03-07T00:38:16.211Z"
+  },
+  {
+    "id": "mmfqpzqydyfz1",
+    "score": 9,
+    "feedback": "",
+    "aspects": [],
+    "category": "promoter",
+    "submittedAt": "2026-03-07T03:04:56.756Z",
+    "createdAt": "2026-03-07T03:04:56.890Z"
+  },
+  {
+    "id": "mmfqyhw5j2shc",
+    "score": 9,
+    "feedback": "",
+    "aspects": [
+      "calidad"
+    ],
+    "category": "promoter",
+    "submittedAt": "2026-03-07T03:11:33.626Z",
+    "createdAt": "2026-03-07T03:11:33.653Z"
+  },
+  {
+    "id": "a6cf2e23-f33",
+    "orderId": "UNL-2026-0001",
+    "token": "1136a52a-70b6-4d0b-9e62-ace5a3e94f39",
+    "score": 10,
+    "category": "promoter",
+    "feedback": "",
+    "aspects": [
+      "atencion"
+    ],
+    "submittedAt": "2026-03-07T14:17:31.132Z"
+  },
+  {
+    "id": "6c856500-dfb",
+    "orderId": "UL-1656",
+    "token": "ec9cb8c9-5a93-4d95-8f2c-4acd2e07a264",
+    "score": 5,
+    "category": "detractor",
+    "feedback": "se demoraron más de lo indicado",
+    "aspects": [
+      "tiempo"
+    ],
+    "aiClassification": null,
+    "submittedAt": "2026-03-09T22:11:05.799Z"
+  },
+  {
+    "id": "dbb5d456-399",
+    "orderId": "UL-133435",
+    "token": "5bfb64ed-b681-4336-99e7-fb03115fc64f",
+    "score": 9,
+    "category": "promoter",
+    "feedback": "llegó en el tiempo indicado, muy buena comunicación",
+    "aspects": [
+      "atencion"
+    ],
+    "aiClassification": {
+      "problema_raiz": [
+        "X1"
+      ],
+      "estado_emocional": "E5",
+      "razonamiento": "El score es alto y el comentario es positivo, indicando satisfacción genuina con la entrega rápida y buena comunicación."
+    },
+    "submittedAt": "2026-03-09T22:15:10.419Z"
+  },
+  {
+    "id": "d73e9808-95a",
+    "orderId": "AZ-3563",
+    "token": "63eaae16-c019-4d44-a957-776b25be1d00",
+    "score": 2,
+    "category": "detractor",
+    "feedback": "se demoraron mucho en enviarme los productos. me sentí estafada",
+    "aspects": [
+      "tiempo"
+    ],
+    "aiClassification": {
+      "problema_raiz": [
+        "L1: Demora sin información"
+      ],
+      "estado_emocional": "E2: Decepción silenciosa",
+      "razonamiento": "El cliente menciona una demora en el envío de productos, lo que indica un problema en la entrega. Su sentimiento de haber sido estafada refleja una decepción con el servicio.",
+      "resumen_ia": "El cliente está insatisfecho debido a la demora en la entrega de productos, lo que ha generado una sensación de desconfianza. Es recomendable mejorar la comunicación sobre los tiempos de envío para evitar malentendidos y mejorar la experiencia del cliente."
+    },
+    "submittedAt": "2026-03-09T22:20:07.579Z"
+  }
+]

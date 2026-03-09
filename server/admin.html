@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unaluka NPS — Dashboard</title>
+    <!-- Modern Font: Archivo -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Modern Reset and Variables */
+        :root {
+            --brand-primary: #F30B0B;
+            --brand-secondary: #D10909;
+            --brand-dark: #1A1D21;
+            --bg-color: #f4f6f8;
+            --surface-color: #ffffff;
+            --text-main: #333E48;
+            --text-secondary: #6c757d;
+            --border-color: #e9ecef;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Glassmorphism Header */
+        .app-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            background: rgba(46, 125, 50, 0.1);
+            color: #2e7d32;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(46, 125, 50, 0.2);
+        }
+
+        /* Container */
+        .container {
+            padding: 32px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Bento Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .stat-value.red {
+            color: var(--brand-primary);
+        }
+
+        .stat-value.green {
+            color: #2e7d32;
+        }
+
+        .stat-value.orange {
+            color: #f57c00;
+        }
+
+        /* Actions Toolbar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: var(--surface-color);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #F30B0B, #D10909);
+            color: white;
+            box-shadow: 0 4px 12px rgba(243, 11, 11, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(243, 11, 11, 0.35);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-warning {
+            background: var(--brand-dark);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #000;
+        }
+
+        .btn-success {
+            background: rgba(46, 125, 50, 0.1);
+            color: #2e7d32;
+        }
+
+        .btn-success:hover {
+            background: rgba(46, 125, 50, 0.2);
+        }
+
+        /* Auto Send Toggle */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ced4da;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        input:checked+.slider {
+            background-color: var(--brand-primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .toggle-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Modern Table */
+        .table-wrapper {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            animation: fadeUp 0.5s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+            min-width: 1200px;
+        }
+
+        thead {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f3f5;
+            vertical-align: middle;
+            color: var(--text-main);
+            transition: background 0.2s;
+        }
+
+        tr:hover td {
+            background: #fafbfc;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Form elements in table */
+        .inline-input {
+            width: 100%;
+            min-width: 130px;
+            padding: 8px 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .inline-input:hover {
+            background: #f8f9fa;
+            border-color: var(--border-color);
+        }
+
+        .inline-input:focus {
+            background: white;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(243, 11, 11, 0.1);
+            outline: none;
+        }
+
+        .inline-select {
+            appearance: none;
+            padding: 8px 32px 8px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            background: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236C757D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+
+        .inline-select:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(243, 11, 11, 0.1);
+        }
+
+        .inline-select:disabled {
+            background-color: #f8f9fa;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #adb5bd;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 0;
+            display: block;
+        }
+
+        .custom-checkbox:checked {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-primary);
+            transform: scale(1.05);
+        }
+
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Badges */
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .badge-status.promoter {
+            background: rgba(46, 125, 50, 0.1);
+            color: #2e7d32;
+        }
+
+        .badge-status.passive {
+            background: rgba(255, 152, 0, 0.1);
+            color: #e65100;
+        }
+
+        .badge-status.detractor {
+            background: rgba(243, 11, 11, 0.1);
+            color: var(--brand-primary);
+        }
+
+        .score-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 13px;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .score-circle.promoter {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+        }
+
+        .score-circle.passive {
+            background: linear-gradient(135deg, #ffb74d, #f57c00);
+        }
+
+        .score-circle.detractor {
+            background: linear-gradient(135deg, #ef5350, #c62828);
+        }
+
+        .bool-badge {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .bool-badge.yes {
+            color: #2e7d32;
+        }
+
+        .bool-badge.no {
+            color: #adb5bd;
+            font-weight: 500;
+        }
+
+        /* Links & Buttons in Table */
+        .survey-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: rgba(243, 11, 11, 0.05);
+            transition: all 0.2s;
+        }
+
+        .survey-link:hover {
+            background: rgba(243, 11, 11, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .action-icon {
+            color: #adb5bd;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+        }
+
+        .action-icon:hover {
+            color: var(--brand-primary);
+            background: rgba(243, 11, 11, 0.08);
+            transform: scale(1.1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Modals and Toasts (Glassmorphism) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 29, 33, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeInModal 0.3s;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.show .modal {
+            transform: scale(1);
+        }
+
+        .modal h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--brand-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            background: white;
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(243, 11, 11, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            justify-content: flex-end;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: rgba(26, 29, 33, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.hiding {
+            animation: fadeOutRight 0.3s forwards;
+        }
+
+        @keyframes fadeOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="brand-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#paint0_linear)" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <defs>
+                    <linearGradient id="paint0_linear" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#F30B0B" />
+                        <stop offset="1" stop-color="#D10909" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <h1>Unaluka NPS Admin</h1>
+        </div>
+        <span class="badge" id="serverStatus">• Online</span>
+    </header>
+
+    <main class="container">
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="statsBar">
+            <div class="stat-card">
+                <span class="stat-label">Total Órdenes</span>
+                <span class="stat-value" id="statOrders">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Respuestas NPS</span>
+                <span class="stat-value green" id="statResponses">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">NPS Global</span>
+                <span class="stat-value red" id="statNps">—</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Emails Enviados</span>
+                <span class="stat-value" id="statEmails">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">En Cola</span>
+                <span class="stat-value orange" id="statPending">0</span>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toggle-container">
+                <label class="switch">
+                    <input type="checkbox" id="autoSendToggle" onchange="updateAutoSendToggle(this.checked)" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Envío 24h</span>
+            </div>
+            <button class="btn btn-primary" onclick="openNewOrderModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Nueva Orden
+            </button>
+            <button class="btn btn-success" onclick="sendSelected()">
+                🚀 Enviar a Seleccionados
+            </button>
+            <button class="btn btn-warning" onclick="triggerSend()">
+                ⚡ Forzar Envío Todas
+            </button>
+            <button class="btn btn-secondary" onclick="loadOrders()">
+                🔄 Refrescar
+            </button>
+            <button class="btn btn-secondary" onclick="viewEmailLog()">
+                📧 Log Emails
+            </button>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-wrapper">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px; text-align: center; padding-left: 20px;">
+                                <input type="checkbox" class="custom-checkbox" id="selectAllCheckbox"
+                                    onchange="toggleAllCheckboxes(this.checked)">
+                            </th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Email</th>
+                            <th>Estado</th>
+                            <th>Completado</th>
+                            <th>Envío Prog.</th>
+                            <th>Enviado</th>
+                            <th>NPS</th>
+                            <th>Categoría</th>
+                            <th>Survey Link</th>
+                            <th>Casuísticas</th>
+                            <th>Resumen IA</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Order Modal -->
+    <div class="modal-overlay" id="newOrderModal">
+        <div class="modal">
+            <h2>📦 Nueva Orden</h2>
+            <div class="form-group">
+                <label>Nº de Pedido</label>
+                <input type="text" class="form-control" id="newOrderId" placeholder="Ej: UNL-2026-0002">
+            </div>
+            <div class="form-group">
+                <label>Nombre del Cliente</label>
+                <input type="text" class="form-control" id="newCustomerName" placeholder="Ej: Juan Pérez">
+            </div>
+            <div class="form-group">
+                <label>Email del Cliente</label>
+                <input type="email" class="form-control" id="newCustomerEmail" placeholder="juan@email.com">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="createOrder()">Crear Orden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Info Modal -->
+    <div class="modal-overlay" id="aiModal">
+        <div class="modal" style="max-width: 500px;">
+            <h2 style="display:flex; align-items:center; gap:8px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                Análisis Inteligencia Artificial
+            </h2>
+            <div id="aiModalContent"
+                style="font-size: 14px; line-height: 1.6; color: var(--text-main); margin-bottom: 24px;">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeAiModal()">Cerrar Vista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const API = ''; // Same origin
+        let globalOrders = [];
+
+        // ========== LOAD DATA ==========
+        async function loadSettings() {
+            try {
+                const res = await fetch(`${API}/api/admin/settings`);
+                const s = await res.json();
+                document.getElementById('autoSendToggle').checked = s.autoSendEnabled;
+            } catch (err) { }
+        }
+
+        async function updateAutoSendToggle(enabled) {
+            try {
+                await fetch(`${API}/api/admin/settings`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ autoSendEnabled: enabled }),
+                });
+                showToast(`Envío automático +24h ${enabled ? 'Activado' : 'Desactivado'}`);
+            } catch (err) {
+                showToast('❌ Error al actualizar configuración');
+                document.getElementById('autoSendToggle').checked = !enabled;
+            }
+        }
+
+        async function loadOrders() {
+            try {
+                const res = await fetch(`${API}/api/admin/orders`);
+                globalOrders = await res.json();
+                renderTable(globalOrders);
+                loadStats();
+                // Reset select all checkbox
+                document.getElementById('selectAllCheckbox').checked = false;
+            } catch (err) {
+                showToast('❌ Error cargando órdenes');
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API}/api/stats`);
+                const s = await res.json();
+                document.getElementById('statOrders').textContent = s.totalOrders || 0;
+                document.getElementById('statEmails').textContent = s.emailsSent || 0;
+                document.getElementById('statPending').textContent = s.pendingEmails || 0;
+                document.getElementById('statResponses').textContent = s.total || 0;
+                document.getElementById('statNps').textContent = s.total > 0 ? s.npsScore : '—';
+            } catch (err) { }
+        }
+
+        // ========== DRAW TABLE ==========
+        function renderTable(orders) {
+            const tbody = document.getElementById('ordersBody');
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state"><div class="empty-icon">📁</div><h3>No hay órdenes</h3><p>Haz clic en "+ Nueva Orden" para comenzar.</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(o => `
+                <tr data-id="${o.id}">
+                    <td style="text-align: center; padding-left: 20px;">
+                        <input type="checkbox" class="custom-checkbox order-checkbox" value="${o.id}">
+                    </td>
+                    <td><strong>${o.orderId}</strong></td>
+                    <td>
+                        <input type="text" class="inline-input" value="${esc(o.customerName)}" 
+                               onchange="updateField('${o.id}', 'customerName', this.value)" />
+                    </td>
+                    <td>
+                        <input type="email" class="inline-input" value="${esc(o.customerEmail)}" 
+                               onchange="updateField('${o.id}', 'customerEmail', this.value)" />
+                    </td>
+                    <td>
+                        <select class="inline-select" onchange="updateStatus('${o.id}', this.value)" ${o.surveyCompleted ? 'disabled' : ''}>
+                            ${['pendiente', 'en_proceso', 'enviado', 'completado'].map(s =>
+                `<option value="${s}" ${o.orderStatus === s ? 'selected' : ''}>${s.replace('_', ' ')}</option>`
+            ).join('')}
+                        </select>
+                    </td>
+                    <td><span style="font-size:12px; color: #6c757d;">${o.completedAt ? formatDate(o.completedAt) : '—'}</span></td>
+                    <td><span style="font-size:12px; font-weight: 600;">${o.scheduledSendAt ? formatDate(o.scheduledSendAt) : '—'}</span></td>
+                    <td>${o.emailSent ? '<span class="bool-badge yes">Sí</span>' : (o.surveyCompleted ? '<span class="bool-badge" style="background:#e9ecef; color:#495057;">Directo (Sin email)</span>' : (o.scheduledSendAt ? '<span class="bool-badge no">⏳ Pendiente</span>' : '<span class="bool-badge no">—</span>'))}</td>
+                    <td>${o.npsScore !== null ? `<div class="score-circle ${o.npsCategory}">${o.npsScore}</div>` : '<span class="bool-badge no">—</span>'}</td>
+                    <td>${o.npsCategory ? `<span class="badge-status ${o.npsCategory}">${o.npsCategory}</span>` : '<span class="bool-badge no">—</span>'}</td>
+                    <td>${o.surveyToken ? `<a class="survey-link" href="/survey/${o.surveyToken}" target="_blank">Link ↗</a>` : '<span class="bool-badge no">—</span>'}</td>
+                    <td>
+                        ${o.aiClassification && o.aiClassification.problema_raiz
+                    ? `<div style="display: flex; flex-direction: column; gap: 4px;" title="${esc(o.aiClassification.razonamiento)}">
+                                 <div style="display:flex; flex-direction:column; gap:4px;">${o.aiClassification.problema_raiz.map(c => `<span style="background:#f1f3f5; color:#495057; border:1px solid #dee2e6; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">${c}</span>`).join('')}</div>
+                                 <span style="background:#e3f2fd; color:#1565c0; border:1px solid #bbdefb; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700; width:max-content;">${o.aiClassification.estado_emocional}</span>
+                               </div>`
+                    : '<span class="bool-badge no">—</span>'
+                }
+                    </td>
+                    <td style="text-align: center;">
+                        ${o.aiClassification && o.aiClassification.resumen_ia
+                    ? `<button class="action-icon" onclick="openAiModal('${o.id}')" title="Ver Análisis de IA" style="background: rgba(243,11,11,0.08); padding: 6px;">
+                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F30B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                               </button>`
+                    : '<span class="bool-badge no">—</span>'
+                }
+                    </td>
+                    <td style="padding-right: 20px;">
+                        <button class="action-icon delete-btn" onclick="deleteOrder('${o.id}')" title="Eliminar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ========== SELECTION & BULK ACTIONS ==========
+        function toggleAllCheckboxes(checked) {
+            document.querySelectorAll('.order-checkbox').forEach(cb => cb.checked = checked);
+        }
+
+        async function sendSelected() {
+            const checkboxes = document.querySelectorAll('.order-checkbox:checked');
+            const checkedIds = Array.from(checkboxes).map(cb => cb.value);
+
+            if (checkedIds.length === 0) {
+                showToast('⚠️ Selecciona al menos una orden en la tabla');
+                return;
+            }
+
+            if (!confirm(`🚀 ¿Forzar el envío INMEDIATO del email de encuesta a ${checkedIds.length} usuarios seleccionados?`)) return;
+
+            try {
+                showToast('🚀 Enviando emails al proveedor...');
+                const res = await fetch(`${API}/api/admin/send-selected`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderIds: checkedIds }),
+                });
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                showToast(`✅ ${data.sentCount} correos desencadenados exitosamente.`);
+                loadOrders();
+            } catch (err) {
+                showToast(`❌ Error: ${err.message}`);
+            }
+        }
+
+        // ========== CRUD OPERATIONS ==========
+        async function updateField(id, field, value) {
+            try {
+                await fetch(`${API}/api/admin/orders/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ [field]: value }),
+                });
+                showToast('✅ Información guardada');
+            } catch (err) {
+                showToast('❌ Error al actualizar');
+            }
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                const res = await fetch(`${API}/api/admin/orders/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderStatus: status }),
+                });
+                const order = await res.json();
+                showToast(status === 'completado'
+                    ? `🎉 Pedido completado. Encuesta programada para las 24h`
+                    : `✅ Estado actualizado: ${status}`);
+                loadOrders();
+            } catch (err) {
+                showToast('❌ Error al cambiar estado');
+            }
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('🛑 ¿Estás seguro de eliminar esta orden para siempre?')) return;
+            try {
+                await fetch(`${API}/api/admin/orders/${id}`, { method: 'DELETE' });
+                showToast('🗑 Orden eliminada de la base de datos');
+                loadOrders();
+            } catch (err) {
+                showToast('❌ Error al borrar orden');
+            }
+        }
+
+        async function createOrder() {
+            const orderId = document.getElementById('newOrderId').value.trim();
+            const customerName = document.getElementById('newCustomerName').value.trim();
+            const customerEmail = document.getElementById('newCustomerEmail').value.trim();
+
+            if (!orderId || !customerName || !customerEmail) {
+                showToast('⚠️ Revisa que todos los campos estén llenos');
+                return;
+            }
+
+            try {
+                await fetch(`${API}/api/admin/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId, customerName, customerEmail }),
+                });
+                closeModal();
+                showToast('📦 Nueva orden ingresada exitosamente');
+                loadOrders();
+                document.getElementById('newOrderId').value = '';
+                document.getElementById('newCustomerName').value = '';
+                document.getElementById('newCustomerEmail').value = '';
+            } catch (err) {
+                showToast('❌ Error al ingresar sistema');
+            }
+        }
+
+        async function triggerSend() {
+            try {
+                showToast('⚡ Ejecutando barredora de correos...');
+                await fetch(`${API}/api/admin/trigger-send`, { method: 'POST' });
+                showToast('✅ Cola revisada y procesada');
+                loadOrders();
+            } catch (err) {
+                showToast('❌ Error procesando cola');
+            }
+        }
+
+        async function viewEmailLog() {
+            try {
+                const res = await fetch(`${API}/api/admin/email-log`);
+                const log = await res.json();
+                if (log.length === 0) {
+                    alert('El log del sistema de correos está vacío.');
+                    return;
+                }
+                let msg = '=== EMAIL LOG ===\n\n';
+                log.reverse().slice(0, 30).forEach(e => { // show last 30
+                    msg += `📧 [${e.status}] ${e.orderId} → ${e.customerEmail}\n`;
+                    msg += `   Hora: ${formatDate(e.sentAt)}\n`;
+                    if (e.previewUrl) msg += `   Preview HTML: ${e.previewUrl}\n`;
+                    msg += '\n';
+                });
+                alert(msg);
+            } catch (err) {
+                showToast('❌ Imposible leer log');
+            }
+        }
+
+        // ========== UI UTILS ==========
+        function formatDate(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            return d.toLocaleDateString('es-PE', { timeZone: 'America/Lima', day: '2-digit', month: 'short', year: 'numeric' })
+                + ' ' + d.toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function esc(str) {
+            return (str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function openNewOrderModal() { document.getElementById('newOrderModal').classList.add('show'); }
+        function closeModal() { document.getElementById('newOrderModal').classList.remove('show'); }
+
+        function openAiModal(orderId) {
+            const order = globalOrders.find(o => o.id === orderId);
+            if (order && order.aiClassification) {
+                const ai = order.aiClassification;
+                let html = `<div style="background: #f8f9fa; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+                                <strong style="color:var(--text-secondary);font-size:11px;text-transform:uppercase;letter-spacing:1px;">🚨 Problema Raíz</strong><br/>`;
+                ai.problema_raiz.forEach(p => { html += `<span style="display:inline-block; margin: 6px 0; font-weight:700;">• ${p}</span><br/>`; });
+                html += `<br/><strong style="color:var(--text-secondary);font-size:11px;text-transform:uppercase;letter-spacing:1px;">🎭 Estado Emocional</strong><br/>
+                         <span style="display:inline-block; margin-top: 6px; font-weight:700; color:#1565c0;">• ${ai.estado_emocional}</span>
+                         </div>
+                         <strong style="font-size: 14px; font-weight:800; color:var(--brand-dark);">💡 Resumen y Consejo:</strong><br/>
+                         <p style="margin-top: 12px; font-size: 14px; background: rgba(243,11,11,0.04); border: 1px solid rgba(243,11,11,0.1); padding: 16px; border-radius: 10px;">${esc(ai.resumen_ia)}</p>`;
+
+                document.getElementById('aiModalContent').innerHTML = html;
+                document.getElementById('aiModal').classList.add('show');
+            }
+        }
+        function closeAiModal() { document.getElementById('aiModal').classList.remove('show'); }
+
+        // ========== START ==========
+        loadSettings();
+        loadOrders();
+        setInterval(loadOrders, 30000); // refresh 30s
+    </script>
+</body>
+
+</html>

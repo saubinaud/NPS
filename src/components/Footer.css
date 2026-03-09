@@ -1,0 +1,19 @@
+.footer {
+    margin-top: auto;
+    padding: 24px;
+    text-align: center;
+}
+
+.footer__divider {
+    width: 100%;
+    max-width: 640px;
+    height: 1px;
+    background: var(--color-gray-200);
+    margin: 0 auto 16px;
+}
+
+.footer__text {
+    font-size: 12px;
+    color: var(--color-gray-400);
+    letter-spacing: 0.3px;
+}

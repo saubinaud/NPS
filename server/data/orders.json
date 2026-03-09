@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ord_001",
+    "orderId": "UNL-2026-0001",
+    "customerName": "Sebastien Aubinaud",
+    "customerEmail": "saubinaud@gmail.com",
+    "orderStatus": "completado",
+    "completedAt": "2026-03-07T14:16:01.562Z",
+    "scheduledSendAt": "2026-03-08T14:16:01.562Z",
+    "emailSent": true,
+    "emailSentAt": "2026-03-09T22:10:00.012Z",
+    "surveyToken": "1136a52a-70b6-4d0b-9e62-ace5a3e94f39",
+    "surveyCompleted": true,
+    "surveyCompletedAt": "2026-03-07T14:17:31.132Z",
+    "npsScore": 10,
+    "npsCategory": "promoter",
+    "feedback": "",
+    "aspects": [
+      "atencion"
+    ]
+  },
+  {
+    "id": "ord_dd908075",
+    "orderId": "UL-1656",
+    "customerName": "sebastien",
+    "customerEmail": "saubinaud@gmail.com",
+    "orderStatus": "completado",
+    "completedAt": "2026-03-09T22:10:36.092Z",
+    "scheduledSendAt": "2026-03-10T22:10:36.092Z",
+    "emailSent": true,
+    "emailSentAt": "2026-03-09T22:10:43.423Z",
+    "surveyToken": "ec9cb8c9-5a93-4d95-8f2c-4acd2e07a264",
+    "surveyCompleted": true,
+    "surveyCompletedAt": "2026-03-09T22:11:05.799Z",
+    "npsScore": 5,
+    "npsCategory": "detractor",
+    "feedback": "se demoraron más de lo indicado",
+    "aspects": [
+      "tiempo"
+    ],
+    "aiClassification": null
+  },
+  {
+    "id": "ord_399a9e0d",
+    "orderId": "UL-133435",
+    "customerName": "sebastien",
+    "customerEmail": "saubinaud@gmail.com",
+    "orderStatus": "completado",
+    "completedAt": "2026-03-09T22:14:33.247Z",
+    "scheduledSendAt": "2026-03-10T22:14:33.247Z",
+    "emailSent": true,
+    "emailSentAt": "2026-03-09T22:14:42.260Z",
+    "surveyToken": "5bfb64ed-b681-4336-99e7-fb03115fc64f",
+    "surveyCompleted": true,
+    "surveyCompletedAt": "2026-03-09T22:15:10.419Z",
+    "npsScore": 9,
+    "npsCategory": "promoter",
+    "feedback": "llegó en el tiempo indicado, muy buena comunicación",
+    "aspects": [
+      "atencion"
+    ],
+    "aiClassification": {
+      "problema_raiz": [
+        "X1"
+      ],
+      "estado_emocional": "E5",
+      "razonamiento": "El score es alto y el comentario es positivo, indicando satisfacción genuina con la entrega rápida y buena comunicación."
+    }
+  },
+  {
+    "id": "ord_78951d49",
+    "orderId": "AZ-3563",
+    "customerName": "Diego",
+    "customerEmail": "saubinaud@gmail.com",
+    "orderStatus": "completado",
+    "completedAt": "2026-03-09T22:19:36.928Z",
+    "scheduledSendAt": "2026-03-10T22:19:36.928Z",
+    "emailSent": false,
+    "emailSentAt": null,
+    "surveyToken": "63eaae16-c019-4d44-a957-776b25be1d00",
+    "surveyCompleted": true,
+    "surveyCompletedAt": "2026-03-09T22:20:07.579Z",
+    "npsScore": 2,
+    "npsCategory": "detractor",
+    "feedback": "se demoraron mucho en enviarme los productos. me sentí estafada",
+    "aspects": [
+      "tiempo"
+    ],
+    "aiClassification": {
+      "problema_raiz": [
+        "L1: Demora sin información"
+      ],
+      "estado_emocional": "E2: Decepción silenciosa",
+      "razonamiento": "El cliente menciona una demora en el envío de productos, lo que indica un problema en la entrega. Su sentimiento de haber sido estafada refleja una decepción con el servicio.",
+      "resumen_ia": "El cliente está insatisfecho debido a la demora en la entrega de productos, lo que ha generado una sensación de desconfianza. Es recomendable mejorar la comunicación sobre los tiempos de envío para evitar malentendidos y mejorar la experiencia del cliente."
+    }
+  },
+  {
+    "id": "ord_c556e0b9",
+    "orderId": "UL-23423",
+    "customerName": "Sebastien",
+    "customerEmail": "saubinaud@unaluka.com",
+    "orderStatus": "completado",
+    "completedAt": "2026-03-09T22:50:29.768Z",
+    "scheduledSendAt": "2026-03-10T22:50:29.768Z",
+    "emailSent": true,
+    "emailSentAt": "2026-03-09T22:50:55.072Z",
+    "surveyToken": "8bd044dd-e95d-4a0a-acfa-1ee338a43eeb",
+    "surveyCompleted": false,
+    "surveyCompletedAt": null,
+    "npsScore": null,
+    "npsCategory": null,
+    "feedback": "",
+    "aspects": []
+  }
+]
